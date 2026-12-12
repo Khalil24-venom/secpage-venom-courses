@@ -1,100 +1,574 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#071321">
-<title>SecPage Venom | Learn Cybersecurity</title>
-<style>
-:root{--bg:#071321;--panel:#0d1d30;--panel2:#11263c;--line:#203951;--text:#e8f2fb;--muted:#9bb0c5;--cyan:#35d6e8;--green:#42d7a0;--orange:#ffbf69}
-*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 80% -10%,#12344a 0,transparent 40%),var(--bg);color:var(--text);font:15px/1.55 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
-header{position:sticky;top:0;z-index:5;background:#071321eF;border-bottom:1px solid var(--line);backdrop-filter:blur(14px)}
-.top{max-width:1180px;margin:auto;padding:14px 20px;display:flex;align-items:center;justify-content:space-between;gap:14px}
-.brand{display:flex;align-items:center;gap:10px;font-weight:850;letter-spacing:.3px}.logo{width:38px;height:38px;border-radius:12px;background:linear-gradient(135deg,var(--cyan),var(--green));color:#05202b;display:grid;place-items:center;font-weight:950;font-size:20px}
-.brand small{display:block;color:var(--muted);font-size:11px;font-weight:600;letter-spacing:1.5px}
-.pill{border:1px solid #24536a;color:var(--cyan);border-radius:99px;padding:6px 11px;font-size:12px}
-main{max-width:1180px;margin:30px auto;padding:0 20px 60px}.hero{padding:32px;border:1px solid var(--line);border-radius:24px;background:linear-gradient(120deg,#102b40,#0b1b2c 70%);position:relative;overflow:hidden}
-.hero:after{content:"";position:absolute;width:240px;height:240px;border:1px solid #2b7183;border-radius:50%;right:-70px;top:-100px;box-shadow:0 0 0 30px #1b627020,0 0 0 65px #1b627012}
-.eyebrow{color:var(--green);font-weight:800;font-size:12px;letter-spacing:2px;text-transform:uppercase}
-h1{font-size:clamp(30px,5vw,48px);line-height:1.08;margin:10px 0}h1 span{color:var(--cyan)}.hero p{max-width:650px;color:var(--muted);margin:12px 0 20px}
-.stats{display:flex;gap:22px;flex-wrap:wrap}.stat b{font-size:21px;display:block}.stat span{font-size:12px;color:var(--muted)}
-.sectionhead{display:flex;justify-content:space-between;align-items:end;gap:12px;margin:28px 0 14px}.sectionhead h2{margin:0;font-size:22px}.muted{color:var(--muted)}
-.search{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:11px 14px;color:var(--text);width:min(100%,300px);outline:none}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(215px,1fr));gap:14px}.course{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:18px;cursor:pointer;transition:.2s}.course:hover,.course.active{border-color:var(--cyan);transform:translateY(-2px);background:var(--panel2)}
-.course .emoji{font-size:26px}.course h3{margin:10px 0 4px}.course p{color:var(--muted);font-size:13px;min-height:40px;margin:0 0 14px}.bar{height:6px;background:#20374d;border-radius:20px;overflow:hidden}.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--cyan),var(--green));width:0}
-.coursefoot{display:flex;justify-content:space-between;font-size:12px;color:var(--muted);margin-top:8px}
-.content{display:grid;grid-template-columns:300px 1fr;gap:16px;margin-top:18px}.sidebar,.lesson{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:18px}
-.sidebar h3{margin:0 0 12px}.lessonlist{display:grid;gap:7px}.lessonbtn{background:#0a1929;border:1px solid transparent;color:var(--muted);padding:11px;border-radius:11px;text-align:left;cursor:pointer}.lessonbtn.active{border-color:#2a7185;color:var(--text);background:#102b40}.lessonbtn.done:after{content:"  ✓";color:var(--green);float:right}
-.lesson h2{margin:4px 0 8px;font-size:27px}.lesson p{color:#c2d1df}.lesson h3{color:var(--cyan);margin:22px 0 8px}.callout{background:#102c3b;border-left:3px solid var(--green);padding:13px 15px;border-radius:8px;margin:16px 0}.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:22px}
-button{font:inherit}.btn{border:0;border-radius:11px;padding:10px 15px;background:linear-gradient(100deg,var(--cyan),var(--green));color:#05202b;font-weight:800;cursor:pointer}.btn.secondary{background:#142b40;color:var(--text);border:1px solid var(--line)}.btn:disabled{opacity:.45;cursor:not-allowed}
-.quiz{margin-top:16px;padding:18px;border:1px solid var(--line);border-radius:16px;background:#0a1929}.option{display:block;width:100%;text-align:left;margin:8px 0;padding:11px;border:1px solid var(--line);border-radius:10px;background:var(--panel);color:var(--text);cursor:pointer}.option.selected{border-color:var(--cyan)}.feedback{margin-top:10px;font-weight:700}
-.empty{padding:30px;text-align:center;color:var(--muted)}footer{text-align:center;color:#7890a7;padding:28px 10px;font-size:12px}
-@media(max-width:760px){.content{grid-template-columns:1fr}.hero{padding:24px}.sectionhead{align-items:start;flex-direction:column}.search{width:100%}.top{padding:12px 16px}}
-</style></head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SecPage by Venom — Cybersecurity Theory & Study Notes</title>
+  <style>
+    :root {
+      --bg-main: #0b1120;
+      --bg-surface: #111827;
+      --bg-card: #162033;
+      --bg-callout: #0f292e;
+      --border: #24324d;
+      --text-primary: #f1f5f9;
+      --text-body: #cbd5e1;
+      --text-muted: #94a3b8;
+      --accent: #10b981;
+      --accent-soft: rgba(16, 185, 129, 0.14);
+      --accent-secondary: #38bdf8;
+      --font-size: 17px;
+    }
+
+    body.light-mode {
+      --bg-main: #f8fafc;
+      --bg-surface: #ffffff;
+      --bg-card: #ffffff;
+      --bg-callout: #ecfdf5;
+      --border: #cbd5e1;
+      --text-primary: #0f172a;
+      --text-body: #334155;
+      --text-muted: #64748b;
+      --accent: #059669;
+      --accent-soft: rgba(5, 150, 105, 0.12);
+      --accent-secondary: #0284c7;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      background-color: var(--bg-main);
+      background-image:
+        radial-gradient(circle at 15% 10%, rgba(16, 185, 129, 0.08), transparent 35%),
+        radial-gradient(circle at 85% 20%, rgba(56, 189, 248, 0.08), transparent 35%);
+      color: var(--text-body);
+      font-size: var(--font-size);
+      line-height: 1.75;
+      min-height: 100vh;
+    }
+
+    /* Header */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(11, 17, 32, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 18px;
+    }
+
+    body.light-mode header {
+      background: rgba(255, 255, 255, 0.94);
+    }
+
+    .header-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .logo-badge {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #10b981, #0ea5e9);
+      color: #041318;
+      font-weight: 800;
+      font-size: 1.15rem;
+      display: grid;
+      place-items: center;
+      box-shadow: 0 4px 14px rgba(16, 185, 129, 0.3);
+    }
+
+    .brand h1 {
+      font-size: 1.1rem;
+      color: var(--text-primary);
+      line-height: 1.2;
+    }
+
+    .brand span {
+      font-size: 0.72rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent);
+      font-weight: 700;
+    }
+
+    .controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .ctrl-btn {
+      background: var(--bg-card);
+      color: var(--text-primary);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 6px 11px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .ctrl-btn:hover {
+      border-color: var(--accent);
+    }
+
+    /* Progress & Search Bar */
+    .toolbar {
+      max-width: 1120px;
+      margin: 18px auto 0;
+      padding: 0 18px;
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 12px;
+      align-items: center;
+    }
+
+    .search-input {
+      width: 100%;
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      color: var(--text-primary);
+      padding: 11px 14px;
+      border-radius: 10px;
+      font-size: 0.92rem;
+      outline: none;
+    }
+
+    .search-input:focus {
+      border-color: var(--accent);
+    }
+
+    .progress-pill {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      padding: 9px 14px;
+      border-radius: 10px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: var(--text-primary);
+      white-space: nowrap;
+    }
+
+    .progress-pill strong {
+      color: var(--accent);
+    }
+
+    /* Course Navigation Pills */
+    .course-strip {
+      max-width: 1120px;
+      margin: 14px auto;
+      padding: 4px 18px 10px;
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      scrollbar-width: thin;
+    }
+
+    .course-pill {
+      flex: 0 0 auto;
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.15s ease;
+    }
+
+    .course-pill.active {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+      color: var(--text-primary);
+    }
+
+    .course-pill.done::after {
+      content: "✓";
+      color: var(--accent);
+      font-weight: 800;
+    }
+
+    /* Main Reading Container */
+    main {
+      max-width: 840px;
+      margin: 6px auto 60px;
+      padding: 0 18px;
+    }
+
+    .reader-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 26px 24px;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.22);
+    }
+
+    .course-meta {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--accent-secondary);
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .reader-card h2 {
+      font-size: 1.65rem;
+      color: var(--text-primary);
+      line-height: 1.3;
+      margin-bottom: 14px;
+    }
+
+    .lead-box {
+      background: var(--bg-surface);
+      border-left: 4px solid var(--accent-secondary);
+      padding: 14px 16px;
+      border-radius: 8px;
+      margin-bottom: 22px;
+      color: var(--text-primary);
+    }
+
+    .note-section {
+      margin-bottom: 22px;
+    }
+
+    .note-section h3 {
+      font-size: 1.15rem;
+      color: var(--accent);
+      margin-bottom: 8px;
+    }
+
+    .note-section p {
+      margin-bottom: 12px;
+    }
+
+    .note-section ul {
+      padding-left: 20px;
+      margin-bottom: 12px;
+    }
+
+    .note-section li {
+      margin-bottom: 8px;
+    }
+
+    .note-section strong {
+      color: var(--text-primary);
+    }
+
+    /* Summary Box */
+    .summary-box {
+      background: var(--bg-callout);
+      border: 1px solid var(--accent);
+      border-radius: 12px;
+      padding: 18px;
+      margin-top: 24px;
+    }
+
+    .summary-box h4 {
+      color: var(--accent);
+      font-size: 0.95rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      margin-bottom: 8px;
+    }
+
+    .summary-box ul {
+      padding-left: 18px;
+      color: var(--text-primary);
+    }
+
+    .summary-box li {
+      margin-bottom: 6px;
+    }
+
+    /* Action Buttons */
+    .reader-footer {
+      margin-top: 26px;
+      padding-top: 18px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .btn-complete {
+      background: var(--accent);
+      color: #041318;
+      border: none;
+      border-radius: 10px;
+      padding: 11px 18px;
+      font-weight: 700;
+      font-size: 0.92rem;
+      cursor: pointer;
+    }
+
+    .btn-complete.completed {
+      background: transparent;
+      color: var(--accent);
+      border: 1px solid var(--accent);
+    }
+
+    .nav-btns {
+      display: flex;
+      gap: 8px;
+    }
+
+    footer {
+      text-align: center;
+      padding: 24px 16px 40px;
+      color: var(--text-muted);
+      font-size: 0.84rem;
+    }
+
+    @media (max-width: 600px) {
+      .toolbar {
+        grid-template-columns: 1fr;
+      }
+      .reader-card {
+        padding: 20px 16px;
+      }
+      .reader-card h2 {
+        font-size: 1.4rem;
+      }
+    }
+  </style>
+</head>
 <body>
-<header><div class="top"><div class="brand"><div class="logo">V</div><div>SecPage Venom<small>CYBERSECURITY LEARNING</small></div></div><div class="pill">STUDENT EDITION · FREE LEARNING</div></div></header>
-<main>
-<section class="hero"><div class="eyebrow">Learn • Practice • Improve</div><h1>Build your skills.<br><span>Defend the digital world.</span></h1><p>A beginner-friendly learning space for cybersecurity, networking, IT, cloud computing and malware awareness. Study at your own pace and track your progress on this device.</p><div class="stats"><div class="stat"><b id="doneCount">0</b><span>Lessons completed</span></div><div class="stat"><b id="courseCount">5</b><span>Learning paths</span></div><div class="stat"><b id="savedCount">0</b><span>Bookmarks</span></div></div></section>
-<div class="sectionhead"><div><div class="eyebrow">Your learning paths</div><h2>Explore courses</h2></div><input class="search" id="search" placeholder="Search courses or lessons…"></div>
-<div class="grid" id="courses"></div>
-<div class="content"><aside class="sidebar"><h3 id="sideTitle">Course modules</h3><div class="muted" id="sideDesc">Choose a course to begin learning.</div><div class="lessonlist" id="lessonList"></div></aside>
-<article class="lesson" id="lessonPanel"><div class="empty"><div style="font-size:38px">🛡️</div><h2>Welcome to SecPage Venom</h2><p>Select a course, then choose a lesson to start.</p></div></article></div>
-<footer>SecPage Venom · Educational use only · Progress and bookmarks are stored locally in this browser.</footer>
-</main>
-<script>
-const courses=[
-{id:'cyber',name:'Cyber Security Fundamentals',icon:'🛡️',desc:'Learn the core principles of protecting digital systems.',lessons:[
-['CIA Triad','The CIA Triad is a basic model used to protect information. It has three parts: Confidentiality, Integrity and Availability.','Confidentiality means only authorised people can see information. Integrity means information stays accurate and is not changed without permission. Availability means systems and data are accessible when needed.','Remember: C = keep it secret; I = keep it correct; A = keep it available.'],
-['Authentication vs Authorization','Authentication checks who a user is. Authorization decides what that user is allowed to do.','A password, fingerprint or one-time code can help authenticate a user. After login, permissions determine whether the user can read a file, edit it or manage an account.','Authentication = identity. Authorization = permission.'],
-['Principle of Least Privilege','Least privilege means giving each user or program only the access needed to do its job.','This reduces damage if an account is misused or compromised. Review permissions regularly and remove access that is no longer required.','Give the minimum access necessary—not administrator access to everyone.'],
-['Threat Actors and Attack Surfaces','A threat actor is a person or group that may cause harm to a system. An attack surface is the set of points where a system could be exposed to threats.','Threat actors may include cybercriminals, insiders or careless users. Attack surfaces can include internet-facing services, devices, accounts and applications.','Reduce the attack surface by updating software, closing unused services and protecting accounts.']]},
-{id:'network',name:'Networking',icon:'🌐',desc:'Understand how devices communicate and share data.',lessons:[
-['OSI and TCP/IP Models','Network models explain how data moves between devices. The OSI model has seven layers; TCP/IP is a practical model used by the internet.','OSI layers: Physical, Data Link, Network, Transport, Session, Presentation and Application. TCP/IP is commonly described using Link, Internet, Transport and Application layers.','The models help technicians understand and troubleshoot network communication.'],
-['IP Addressing and Subnetting','An IP address identifies a device interface on an IP network. Subnetting divides a larger network into smaller networks.','IPv4 addresses use 32 bits and are usually written as four decimal numbers, such as 192.168.1.10. A subnet mask or prefix identifies the network portion.','An IP address helps data find the correct destination.'],
-['DNS','DNS means Domain Name System. It translates human-friendly domain names into IP addresses used by computers.','When you enter a website name, your device asks a DNS resolver for the corresponding record. DNS can return different record types, including A, AAAA and MX.','DNS is like the internet’s phone book.'],
-['HTTP and HTTPS','HTTP is a protocol used to transfer web content. HTTPS is HTTP protected with TLS encryption and authentication.','HTTPS helps protect data while it travels between a browser and a website. Users should still check that they are on the correct website.','The S in HTTPS indicates a secure TLS-protected connection.'],
-['Firewalls and VPNs','A firewall filters network traffic according to security rules. A VPN creates an encrypted connection through another network.','Firewalls can allow or block traffic based on addresses, ports or applications. A VPN can protect traffic on an untrusted network, but does not make every online activity anonymous.','Firewall = traffic filter. VPN = protected tunnel.']]},
-{id:'it',name:'Information Technology',icon:'💻',desc:'Build practical knowledge of computers and operating systems.',lessons:[
-['Operating Systems: Windows and Linux','An operating system manages computer hardware and provides services for applications and users.','Windows and Linux are widely used operating systems. Both manage files, memory, processes, devices and user accounts.','The operating system helps users and applications communicate with hardware.'],
-['Computer Hardware','Hardware means the physical parts of a computer.','The CPU processes instructions. RAM holds temporary working data. Storage keeps files when power is off. The motherboard connects components.','CPU = processing; RAM = temporary memory; storage = long-term files.'],
-['Filesystems and Permissions','A filesystem organises how data is stored and found. Permissions control who can read, write or execute files.','Use clear folder structures, backups and suitable access permissions. Avoid giving broad write access when read-only access is enough.','Permissions help protect files from unauthorised changes.'],
-['Virtualization','Virtualization allows one physical computer to run multiple virtual machines or virtual environments.','A hypervisor manages virtual machines. Each VM can run its own operating system while sharing the host computer’s physical resources.','Virtualization helps with testing, isolation and efficient resource use.']]},
-{id:'cloud',name:'Cloud Computing',icon:'☁️',desc:'Learn cloud services, deployment and shared responsibility.',lessons:[
-['IaaS, PaaS and SaaS','These are three common cloud service models. They describe how much of the technology stack the provider manages.','IaaS provides computing resources such as virtual machines. PaaS provides a platform for building and deploying applications. SaaS provides ready-to-use software over the internet.','IaaS = infrastructure; PaaS = platform; SaaS = software.'],
-['Cloud Deployment Models','Deployment models describe where cloud infrastructure is used and who can access it.','Public cloud services are offered to many customers. Private cloud is dedicated to one organisation. Hybrid cloud combines environments. Community cloud is shared by organisations with common needs.','Public, private, hybrid and community are common deployment models.'],
-['Shared Responsibility','Cloud security is shared between the cloud provider and the customer.','The provider secures parts of the cloud infrastructure. The customer remains responsible for tasks such as account security, data handling and configuration, depending on the service model.','Using cloud services does not remove the customer’s security responsibilities.'],
-['Identity and Access Management','IAM manages digital identities and what they can access.','Use unique accounts, strong authentication, least privilege and regular permission reviews. Protect administrator accounts carefully.','IAM helps ensure the right identity has the right access.']]},
-{id:'malware',name:'Malware Awareness',icon:'🦠',desc:'Recognise malicious software and learn safe prevention habits.',lessons:[
-['Viruses, Worms and Trojans','Malware is software designed to harm, disrupt or gain unauthorised access to systems.','A virus attaches to a host file and may spread when it runs. A worm can spread between systems on its own. A trojan disguises itself as legitimate software.','Virus attaches; worm spreads; trojan disguises itself.'],
-['Ransomware and Spyware','Ransomware may lock or encrypt data and demand payment. Spyware secretly collects information about a user or device.','Keep reliable backups, update devices, use reputable security tools and avoid unexpected attachments or downloads. Never assume paying a ransom will restore data.','Backups and careful online behaviour reduce risk.'],
-['Phishing and Social Engineering','Phishing uses deceptive messages or websites to trick people into revealing information or taking unsafe actions. Social engineering manipulates people rather than exploiting only technology.','Check sender addresses, unexpected links, urgent requests and unusual payment instructions. Verify sensitive requests using a separate trusted channel.','Pause, verify and never share passwords or one-time codes.'],
-['Malware Prevention and Response','Good security habits reduce the chance of malware infection and help limit damage.','Update software, use strong unique passwords and multifactor authentication, back up important files, install software from trusted sources and report suspicious activity. If you suspect infection, disconnect the affected device from networks and seek trusted technical help.','Prevention, backups, updates and quick reporting matter.']]}
-];
-let state=JSON.parse(localStorage.getItem('secpage-venom-state')||'{"done":[],"saved":[],"activeCourse":"cyber","activeLesson":0}');
-const save=()=>localStorage.setItem('secpage-venom-state',JSON.stringify(state));
-const allLessons=()=>courses.reduce((a,c)=>a+c.lessons.length,0);
-function stats(){document.getElementById('doneCount').textContent=state.done.length;document.getElementById('savedCount').textContent=state.saved.length}
-function renderCourses(filter=''){
-let el=document.getElementById('courses');el.innerHTML='';
-courses.filter(c=>(c.name+' '+c.desc+' '+c.lessons.map(x=>x[0]).join(' ')).toLowerCase().includes(filter.toLowerCase())).forEach(c=>{
-let n=c.lessons.filter((l,i)=>state.done.includes(c.id+':'+i)).length;
-let card=document.createElement('div');card.className='course '+(state.activeCourse===c.id?'active':'');card.innerHTML=`<div class="emoji">${c.icon}</div><h3>${c.name}</h3><p>${c.desc}</p><div class="bar"><i style="width:${n/c.lessons.length*100}%"></i></div><div class="coursefoot"><span>${n}/${c.lessons.length} lessons</span><span>Open course →</span></div>`;
-card.onclick=()=>{state.activeCourse=c.id;state.activeLesson=0;save();render()};el.append(card)
-})}
-function renderList(){let c=courses.find(x=>x.id===state.activeCourse);document.getElementById('sideTitle').textContent=c.name;document.getElementById('sideDesc').textContent=c.lessons.length+' beginner lessons';let list=document.getElementById('lessonList');list.innerHTML='';c.lessons.forEach((l,i)=>{let b=document.createElement('button');b.className='lessonbtn'+(i===state.activeLesson?' active':'')+(state.done.includes(c.id+':'+i)?' done':'');b.textContent=(i+1)+'. '+l[0];b.onclick=()=>{state.activeLesson=i;save();renderLesson();renderList()};list.append(b)})}
-function renderLesson(){let c=courses.find(x=>x.id===state.activeCourse),l=c.lessons[state.activeLesson],key=c.id+':'+state.activeLesson,done=state.done.includes(key),saved=state.saved.includes(key);let p=document.getElementById('lessonPanel');p.innerHTML=`<div class="eyebrow">${c.name} · LESSON ${state.activeLesson+1} OF ${c.lessons.length}</div><h2>${l[0]}</h2><p>${l[1]}</p><h3>Understand it</h3><p>${l[2]}</p><div class="callout"><b>Key point to remember</b><br>${l[3]}</div><div class="actions"><button class="btn" id="mark">${done?'✓ Completed':'Mark as completed'}</button><button class="btn secondary" id="bookmark">${saved?'★ Bookmarked':'☆ Bookmark lesson'}</button><button class="btn secondary" id="quizBtn">Take a quick quiz</button></div><div id="quizArea"></div>`;
-document.getElementById('mark').onclick=()=>{if(!done)state.done.push(key);else state.done=state.done.filter(x=>x!==key);save();render()};
-document.getElementById('bookmark').onclick=()=>{state.saved=saved?state.saved.filter(x=>x!==key):[...state.saved,key];save();render()};
-document.getElementById('quizBtn').onclick=()=>showQuiz(c,l);
-}
-function showQuiz(c,l){let area=document.getElementById('quizArea');let qs={
-'CIA Triad':['Which part of the CIA Triad keeps information accurate?',['Confidentiality','Integrity','Availability'],1,'Integrity protects the accuracy and completeness of information.'],
-'Authentication vs Authorization':['What does authentication verify?',['A user’s identity','A user’s permissions','A network cable'],0,'Authentication checks identity; authorization checks permissions.'],
-'Principle of Least Privilege':['What access should a user receive?',['All access','Only the access needed','No access ever'],1,'Least privilege gives only the access needed for the task.'],
-'DNS':['What does DNS mainly do?',['Encrypt files','Translate domain names to IP addresses','Block malware'],1,'DNS resolves names to records such as IP addresses.'],
-'HTTP and HTTPS':['What security does HTTPS use for the connection?',['TLS','Bluetooth','A firewall only'],0,'HTTPS uses TLS to protect the connection.'],
-'IaaS, PaaS and SaaS':['Which model provides ready-to-use software?',['IaaS','PaaS','SaaS'],2,'SaaS provides software as a service.'],
-'Phishing and Social Engineering':['What is a good response to an unexpected urgent link?',['Click quickly','Verify through a trusted channel','Share your password'],1,'Pause and verify before acting.']
-};let q=qs[l[0]]||['Which statement best describes this topic?',['It supports safer and more informed technology use','It removes the need for security','It guarantees every system is safe'],0,'Security requires good practices and continued learning.'];area.innerHTML=`<div class="quiz"><div class="eyebrow">QUICK CHECK</div><h3 style="color:var(--text);margin:5px 0 12px">${q[0]}</h3>${q[1].map((x,i)=>`<button class="option" data-i="${i}">${String.fromCharCode(65+i)}. ${x}</button>`).join('')}<div class="feedback" id="feedback"></div></div>`;area.querySelectorAll('.option').forEach(b=>b.onclick=()=>{area.querySelectorAll('.option').forEach(x=>x.disabled=true);let correct=Number(b.dataset.i)===q[2];b.classList.add('selected');document.getElementById('feedback').style.color=correct?'var(--green)':'var(--orange)';document.getElementById('feedback').textContent=(correct?'Correct! ':'Not quite. ')+q[3]})}
-function render(){renderCourses(document.getElementById('search').value);renderList();renderLesson();stats()}
-document.getElementById('search').addEventListener('input',e=>renderCourses(e.target.value));render();
-</script></body></html>
+
+  <header>
+    <div class="header-inner">
+      <div class="brand">
+        <div class="logo-badge">V</div>
+        <div>
+          <h1>SecPage by Venom</h1>
+          <span>Cybersecurity Theory Academy • Free Edition</span>
+        </div>
+      </div>
+      <div class="controls">
+        <button class="ctrl-btn" onclick="changeFont(-1)" title="Smaller text">A-</button>
+        <button class="ctrl-btn" onclick="changeFont(1)" title="Larger text">A+</button>
+        <button class="ctrl-btn" onclick="toggleTheme()" id="themeBtn">Light Mode</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="toolbar">
+    <input
+      type="text"
+      id="searchInput"
+      class="search-input"
+      placeholder="Search courses or topics (e.g., CIA Triad, Phishing, Linux, Cloud, Firewalls)..."
+      oninput="filterCourses()"
+    />
+    <div class="progress-pill">
+      Completed: <strong id="progressCount">0 / 12</strong>
+    </div>
+  </div>
+
+  <nav class="course-strip" id="courseStrip" aria-label="Course list"></nav>
+
+  <main>
+    <article class="reader-card" id="readerCard"></article>
+  </main>
+
+  <footer>
+    SecPage by Venom • Built for Beginner Cybersecurity Learners
+  </footer>
+
+  <script>
+    const COURSES = [
+      {
+        id: "c1",
+        number: "Course 01 of 12",
+        category: "Foundations",
+        readTime: "6 min read",
+        title: "Introduction to Cybersecurity & The CIA Triad",
+        overview:
+          "Cybersecurity is the practice of protecting computers, phones, networks, and personal data from theft, damage, or unauthorized access. Almost every security rule on Earth is built around three core pillars called the CIA Triad.",
+        sections: [
+          {
+            heading: "1. Confidentiality (Keeping Secrets Private)",
+            body: "Confidentiality ensures that only authorized people can view sensitive information. Think of it like sealing a letter inside an envelope so only the person with the key can open it.",
+            bullets: [
+              "<strong>Everyday Example:</strong> Only you and your bank can see your account PIN and balance.",
+              "<strong>Tools Used:</strong> Strong passwords, Multi-Factor Authentication (MFA), file permissions, and encryption.",
+              "<strong>When It Fails:</strong> Password leaks, stolen databases, or someone reading messages over unencrypted public Wi-Fi."
+            ]
+          },
+          {
+            heading: "2. Integrity (Keeping Data Accurate & Untouched)",
+            body: "Integrity guarantees that data remains accurate, complete, and unaltered unless changed by an authorized person. If an attacker secretly edits a file or bank transfer amount, integrity is broken.",
+            bullets: [
+              "<strong>Everyday Example:</strong> Sending $50 to a friend and ensuring $50 arrives—not $500.",
+              "<strong>Tools Used:</strong> Hashing (digital fingerprints that change if one letter changes), backups, and digital signatures.",
+              "<strong>When It Fails:</strong> Attackers alter website text, corrupt school grades, or inject malicious code into software."
+            ]
+          },
+          {
+            heading: "3. Availability (Keeping Systems Reachable)",
+            body: "Availability means authorized users can access websites, apps, and files reliably whenever they need them. Security is useless if legitimate users are locked out.",
+            bullets: [
+              "<strong>Everyday Example:</strong> Students logging into an exam portal on time without the server crashing.",
+              "<strong>Tools Used:</strong> Cloud backups, spare servers (redundancy), software updates, and DDoS protection.",
+              "<strong>When It Fails:</strong> Ransomware locks company files, a server loses power, or traffic floods crash a website."
+            ]
+          }
+        ],
+        summary: [
+          "<strong>C = Confidentiality:</strong> Keep private data secret from unauthorized eyes.",
+          "<strong>I = Integrity:</strong> Keep data trustworthy, accurate, and untampered.",
+          "<strong>A = Availability:</strong> Keep systems and files working whenever needed."
+        ]
+      },
+      {
+        id: "c2",
+        number: "Course 02 of 12",
+        category: "Core Concepts",
+        readTime: "5 min read",
+        title: "Threats, Vulnerabilities, Exploits & Risk",
+        overview:
+          "Beginners often mix up the words threat, vulnerability, exploit, and risk. Understanding how these four pieces fit together lets you think like a security analyst.",
+        sections: [
+          {
+            heading: "Breaking Down the Four Terms",
+            body: "Imagine your house has a broken window lock during a stormy night with burglars in the neighborhood:",
+            bullets: [
+              "<strong>Vulnerability (The Weakness):</strong> A flaw in a system, software, or human habit—like an outdated phone or a weak password (<code>123456</code>).",
+              "<strong>Threat (The Danger):</strong> Anything capable of causing harm, such as a cybercriminal, malware, or an accidental power outage.",
+              "<strong>Exploit (The Action/Tool):</strong> The actual method, code, or trick an attacker uses to take advantage of a vulnerability.",
+              "<strong>Risk (The Overall Likelihood & Impact):</strong> How likely a threat is to exploit a vulnerability and how badly it would hurt if it happened."
+            ]
+          },
+          {
+            heading: "Real-World Tech Example",
+            body: "Suppose a company forgets to update its web server software. The unpatched software bug is the <strong>vulnerability</strong>. A hacker scanning the internet is the <strong>threat</strong>. The script the hacker runs to break in is the <strong>exploit</strong>. The chance of losing customer records is the <strong>risk</strong>."
+          }
+        ],
+        summary: [
+          "<strong>Vulnerability:</strong> The weakness or unlocked door.",
+          "<strong>Threat:</strong> The attacker or danger outside.",
+          "<strong>Exploit:</strong> The tool or technique used to break through the weakness.",
+          "<strong>Risk = Threat × Vulnerability × Impact:</strong> Security teams reduce risk by patching weaknesses."
+        ]
+      },
+      {
+        id: "c3",
+        number: "Course 03 of 12",
+        category: "Networking",
+        readTime: "7 min read",
+        title: "Computer Networking Fundamentals (IP, DNS & Ports)",
+        overview:
+          "Cybersecurity happens across networks. Before defending a system, you must understand how devices find each other and exchange data across the internet.",
+        sections: [
+          {
+            heading: "How Devices Address Each Other",
+            body: "Every device connected to a network needs an address so data knows where to go and where to return:",
+            bullets: [
+              "<strong>IP Address:</strong> A unique numerical label assigned to each device on a network (for example, <code>192.168.1.10</code> for IPv4). Think of it as your digital street address.",
+              "<strong>MAC Address:</strong> A permanent hardware ID burned into your device's network card at the factory.",
+              "<strong>DNS (Domain Name System):</strong> The internet's phonebook. Humans type <code>google.com</code>, and DNS translates that name into the server's numerical IP address."
+            ]
+          },
+          {
+            heading: "Common Network Ports You Should Know",
+            body: "If an IP address is an apartment building, <strong>ports</strong> are the individual apartment doors for specific services:",
+            bullets: [
+              "<strong>Port 80 (HTTP):</strong> Unencrypted web traffic.",
+              "<strong>Port 443 (HTTPS):</strong> Encrypted, secure web traffic (look for the padlock icon).",
+              "<strong>Port 22 (SSH):</strong> Secure remote command-line login to servers.",
+              "<strong>Port 53 (DNS):</strong> Domain name lookups."
+            ]
+          }
+        ],
+        summary: [
+          "<strong>IP Address</strong> identifies where a device is on a network; <strong>DNS</strong> turns domain names into IP addresses.",
+          "<strong>Ports</strong> direct traffic to the right service (such as Port 443 for HTTPS websites).",
+          "Defenders monitor network traffic to spot suspicious IP addresses and unauthorized open ports."
+        ]
+      },
+      {
+        id: "c4",
+        number: "Course 04 of 12",
+        category: "Networking",
+        readTime: "6 min read",
+        title: "The OSI Model & How Data Travels",
+        overview:
+          "The OSI (Open Systems Interconnection) Model divides network communication into 7 logical layers. Security engineers use it to pinpoint exactly where an attack or connection issue happens.",
+        sections: [
+          {
+            heading: "The 7 Layers (From Bottom Hardware to Top Apps)",
+            body: "Remember the classic phrase from Layer 1 up to Layer 7: <em>Please Do Not Throw Sausage Pizza Away</em>.",
+            bullets: [
+              "<strong>Layer 1 — Physical:</strong> Cables, fiber optics, radio waves, and Wi-Fi signals.",
+              "<strong>Layer 2 — Data Link:</strong> Local network switching and MAC addresses.",
+              "<strong>Layer 3 — Network:</strong> IP addresses and routers choosing paths across the internet.",
+              "<strong>Layer 4 — Transport:</strong> Reliable delivery using TCP (checks every packet arrives) or fast delivery using UDP.",
+              "<strong>Layer 5 — Session:</strong> Starts, manages, and ends connections between two devices.",
+              "<strong>Layer 6 — Presentation:</strong> Translates, compresses, and encrypts data (SSL/TLS).",
+              "<strong>Layer 7 — Application:</strong> What users interact with—web browsers, email apps, and messaging."
+            ]
+          }
+        ],
+        summary: [
+          "The OSI Model breaks networking into <strong>7 clear layers</strong> from physical cables (Layer 1) to user apps (Layer 7).",
+          "<strong>Layer 3</strong> handles IP routing, <strong>Layer 4</strong> handles TCP/UDP ports, and <strong>Layer 7</strong> handles web/app attacks.",
+          "Knowing the layers helps you troubleshoot network issues and understand layered security defenses."
+        ]
+      },
+      {
+        id: "c5",
+        number: "Course 05 of 12",
+        category: "Malware",
+        readTime: "7 min read",
+        title: "Malware Types & How Infections Spread",
+        overview:
+          "Malware (malicious software) is any program written intentionally to harm, spy on, or steal from a device. Knowing how different malware families behave helps you recognize and stop them.",
+        sections: [
+          {
+            heading: "Major Categories of Malware",
+            body: "Not all malware works the same way—some hide quietly while others lock your entire screen:",
+            bullets: [
+              "<strong>Virus:</strong> Attaches itself to a clean file or program and spreads when a user opens or shares that file.",
+              "<strong>Worm:</strong> Spreads automatically across networks without needing anyone to click a file.",
+              "<strong>Trojan Horse:</strong> Disguises itself as useful software (like a free game crack or fake update) while secretly opening a backdoor.",
+              "<strong>Ransomware:</strong> Encrypts all your photos, documents, and databases, demanding payment for the decryption key.",
+              "<strong>Spyware & Keyloggers:</strong> Secretly records keystrokes, passwords, and browsing habits in the background."
+            ]
+          },
+          {
+            heading: "How to Prevent Malware Infections",
+            body: "Keep operating systems and browsers updated, avoid pirated software downloads, use reputable antivirus/EDR protection, and keep offline backups so ransomware can never hold your files hostage."
+          }
+        ],
+        summary: [
+     
